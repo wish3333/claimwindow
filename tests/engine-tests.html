@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine tests — ClaimWindow</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .out { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; }
+  .pass { color: #047857; }
+  .fail { color: #b91c1c; font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="wrap" style="padding-top:32px">
+  <h1 style="font-size:26px">Engine tests</h1>
+  <p class="lede">Runs the same assertions as <code>tests/engine.test.js</code>. This page is a development aid and is not indexed.</p>
+  <div class="panel">
+    <p id="summary" class="big-num" style="font-size:34px">—</p>
+    <div id="out" class="out"></div>
+  </div>
+</main>
+<script src="../data/fees-2026.js"></script>
+<script src="../data/claim-windows.js"></script>
+<script src="../data/recovery-services.js"></script>
+<script src="../calc.js"></script>
+<script src="engine.test.js"></script>
+<script>
+(function () {
+  var s = window.CW_TESTS.run();
+  document.getElementById('summary').textContent = s.passed + ' / ' + s.total + ' passed';
+  document.getElementById('summary').style.color = s.failed ? '#b91c1c' : '#047857';
+  document.getElementById('out').innerHTML = s.results.map(function (r) {
+    return '<div class="' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? 'PASS' : 'FAIL') + '  ' + r.name +
+      (r.pass ? '' : '  → expected ' + JSON.stringify(r.expected) + ', got ' + JSON.stringify(r.actual)) + '</div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FBA Fee Calculator 2026: the 3.5% Surcharge and Peak Rates</title>
+<meta name="description" content="See what a 2026 FBA fee really takes per unit: the printed card, the hidden 3.5% fuel surcharge and holiday peak. Free, no signup.">
+<link rel="canonical" href="https://wish3333.github.io/claimwindow/">
+<meta property="og:title" content="ClaimWindow — the FBA fee you actually pay in 2026">
+<meta property="og:description" content="Printed rate card plus the hidden 3.5% fuel surcharge and the holiday peak card, per unit and per year.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wish3333.github.io/claimwindow/">
+<meta property="og:image" content="https://wish3333.github.io/claimwindow/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icons/icon32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon128.png">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ClaimWindow FBA Fee Calculator",
+      "url": "https://wish3333.github.io/claimwindow/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "An Amazon FBA fee calculator that adds the 3.5% fuel and logistics surcharge and the 2026 holiday peak rate card to Amazon's published fulfillment fees, and shows the annual cost at your volume."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is the FBA fee higher than the rate card?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Since April 17, 2026 Amazon adds a 3.5% fuel and logistics-related surcharge to every FBA fulfillment fee in the US and Canada, and 1.5% in Europe. The surcharge is calculated on the fulfillment fee, not the sale price, and it is not printed on the rate card. From October 15, 2026 to January 14, 2027 holiday peak rates replace the standard fee and the surcharge applies on top of those as well." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the peak fee depend on the order date or the ship date?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The ship date. Amazon charges the fulfillment fee when the unit leaves the fulfillment center, so an order placed on October 14 and shipped on October 15 is charged the peak rate. The 2026 peak window runs from October 15, 2026 through January 14, 2027." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the surcharge cost over a year?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the fee per unit. A 1 lb large-standard unit in the $10 to $50 band pays $4.60 on the card, plus $0.16 of surcharge, so at 1,000 units a month that is about $1,920 a year that never appears on the printed card. During peak the same unit is $5.06 with the surcharge." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which fees are not included in this calculator?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Storage, inbound placement, low-inventory-level fees, returns processing, aged inventory and removal fees all sit outside the fulfillment fee and are not calculated here. The calculator covers the fulfillment fee with the surcharge and peak card, the referral fee, and any per-unit cost you add." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are these Amazon's official numbers?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The rate figures come from Amazon's 2026 US rate card and its announcements about the surcharge and peak dates, cross-checked against several independent copies of the card on December 3, 2026. Seller Central is the final authority for your account: check the fee preview on your own ASIN before you price a product." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="fees">
+<a class="skip" href="#calc">Skip to the calculator</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="icons/icon32.png" alt="" width="26" height="26">ClaimWindow</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Fees</a>
+      <a href="claim-deadline.html">Deadlines</a>
+      <a href="reimbursement-estimate.html" class="hide-sm">Reimbursement</a>
+      <a href="diy-vs-service.html" class="hide-sm">DIY vs service</a>
+      <a href="tracker.html">Tracker</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="calc">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot"></span>2026 US rate card · verified <span data-verified>2026-12-03</span></p>
+      <h1>The FBA fee on the rate card is not the one you pay.</h1>
+      <p class="lede">Since April 17, 2026 every US fulfillment fee carries a <strong>3.5% fuel and logistics surcharge</strong> that the printed card does not show. In peak a 1 lb large-standard unit costs <strong>$5.06</strong>; the $4.60 most sellers still have in their spreadsheet stopped being the whole story in April. Put your product in below and see the real number as you type.</p>
+
+      <div class="calc">
+        <form class="panel" id="fee-form" autocomplete="off" novalidate>
+          <h2>Your product</h2>
+
+          <div class="field">
+            <label for="f-tier">Size tier</label>
+            <select id="f-tier" name="tier">
+              <option value="largeStandard" selected>Large standard — up to 20 lb</option>
+              <option value="smallStandard">Small standard — up to 1 lb</option>
+              <option value="manual">Other (bulky, apparel, hazmat) — I will enter the fee</option>
+            </select>
+          </div>
+
+          <div class="row" id="weight-field">
+            <div class="field">
+              <label for="f-weight">Unit weight</label>
+              <input id="f-weight" name="weight" type="number" inputmode="decimal" min="0" step="0.1" value="12" placeholder="12">
+            </div>
+            <div class="field">
+              <label for="f-weightunit">Unit</label>
+              <select id="f-weightunit" name="weightunit">
+                <option value="oz" selected>ounces</option>
+                <option value="lb">pounds</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="manual-field" hidden>
+            <label for="f-manual">Printed fulfillment fee</label>
+            <div class="input-unit">
+              <input id="f-manual" name="manual" type="number" inputmode="decimal" min="0" step="0.01" placeholder="6.78">
+              <span class="unit">USD</span>
+            </div>
+            <span class="hint">Copy it from the FBA fee preview on your ASIN. The surcharge and peak check are still applied here.</span>
+          </div>
+
+          <div class="field">
+            <label for="f-price">Sale price</label>
+            <div class="input-unit">
+              <input id="f-price" name="price" type="number" inputmode="decimal" min="0" step="0.01" value="24.99" placeholder="24.99">
+              <span class="unit">USD</span>
+            </div>
+            <span class="hint">The price band changes the fee: under $10, $10 to $50, over $50.</span>
+          </div>
+
+          <div class="field">
+            <label for="f-date">Ship date</label>
+            <input id="f-date" name="date" type="date">
+            <span class="hint">When the unit leaves the fulfillment center. Peak fees follow this date, not the order date.</span>
+          </div>
+
+          <div class="inline-result" id="fee-inline" aria-live="polite">
+            <span><span class="k">True fee</span> <span class="v" id="fee-inline-true">—</span></span>
+            <span><span class="k">You keep</span> <span class="v" id="fee-inline-payout">—</span></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn" id="btn-sample">Try a sample product</button>
+            <button type="button" class="btn ghost" id="btn-reset">Reset</button>
+          </div>
+
+          <details class="adv" id="adv">
+            <summary>Referral fee, costs and volume</summary>
+            <div class="adv-body">
+              <div class="row">
+                <div class="field">
+                  <label for="f-marketplace">Marketplace</label>
+                  <select id="f-marketplace" name="marketplace">
+                    <option value="US" selected>United States</option>
+                    <option value="CA">Canada</option>
+                    <option value="EU">Europe / UK</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-referral">Referral fee</label>
+                  <div class="input-unit">
+                    <input id="f-referral" name="referral" type="number" inputmode="decimal" min="0" max="45" step="0.5" value="15">
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+              </div>
+              <p class="note-inline" id="market-hint" hidden>The fee table here is the US card. For Canada and Europe, enter the printed fee from your own Seller Central; only the surcharge rate (3.5% CA, 1.5% EU) is applied from this page.</p>
+
+              <div class="row">
+                <div class="field">
+                  <label for="f-cost">Unit cost</label>
+                  <div class="input-unit">
+                    <input id="f-cost" name="cost" type="number" inputmode="decimal" min="0" step="0.01" value="7.50">
+                    <span class="unit">USD</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="f-other">Other fees per unit</label>
+                  <div class="input-unit">
+                    <input id="f-other" name="other" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+                    <span class="unit">USD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-units">Units a month</label>
+                <input id="f-units" name="units" type="number" inputmode="numeric" min="0" step="1" value="500">
+                <div class="chiplist" style="margin-top:8px">
+                  <button type="button" class="chip" data-units="100">100</button>
+                  <button type="button" class="chip" data-units="500">500</button>
+                  <button type="button" class="chip" data-units="1000">1,000</button>
+                  <button type="button" class="chip" data-units="5000">5,000</button>
+                </div>
+              </div>
+
+              <div class="row-3" id="dims-field" hidden>
+                <div class="field">
+                  <label for="f-dims-l">Length (in)</label>
+                  <input id="f-dims-l" name="dl" type="number" inputmode="decimal" min="0" step="0.1">
+                </div>
+                <div class="field">
+                  <label for="f-dims-w">Width (in)</label>
+                  <input id="f-dims-w" name="dw" type="number" inputmode="decimal" min="0" step="0.1">
+                </div>
+                <div class="field">
+                  <label for="f-dims-h">Height (in)</label>
+                  <input id="f-dims-h" name="dh" type="number" inputmode="decimal" min="0" step="0.1">
+                </div>
+              </div>
+              <p class="note-inline" id="dims-hint">Large standard is billed on the greater of unit weight and dimensional weight (L × W × H ÷ 139). Leave the box empty to use unit weight alone.</p>
+            </div>
+          </details>
+
+        </form>
+
+        <aside class="panel panel-result" aria-label="Calculated fee">
+          <div class="result-top">
+            <span class="badge neutral" id="fee-badge">Live result</span>
+            <span class="muted" id="fee-context">Large standard · 12 oz · $10 to $50</span>
+          </div>
+          <div class="result-body">
+            <div class="big" aria-live="polite">
+              <span class="big-label">True fulfillment fee per unit</span>
+              <span class="big-num" id="fee-true">—</span>
+              <span class="big-sub" id="fee-sub">Change a field and the fee updates here.</span>
+            </div>
+
+            <div class="split">
+              <div><span class="k">Card prints</span><span class="v" id="fee-card">—</span></div>
+              <div><span class="k">Fuel surcharge</span><span class="v minus" id="fee-sur">—</span></div>
+            </div>
+
+            <ul class="kv">
+              <li><span class="k">Referral fee <span class="muted" id="fee-refpct">(15%)</span></span><span class="v" id="fee-referral">—</span></li>
+              <li><span class="k">Total Amazon fees</span><span class="v" id="fee-total">—</span></li>
+              <li><span class="k">You keep</span><span class="v" id="fee-payout">—</span></li>
+              <li id="fee-profit-row" hidden><span class="k">Profit after unit cost</span><span class="v" id="fee-profit">—</span></li>
+              <li id="fee-peak-row" hidden><span class="k">Peak adds vs standard</span><span class="v" id="fee-peakadd">—</span></li>
+            </ul>
+
+            <p class="impact" id="fee-impact"></p>
+            <p class="err" id="fee-errors" hidden></p>
+            <div id="fee-warnings"></div>
+            <p class="note-inline">Fulfillment fee only. Storage, inbound placement, returns and removal fees sit outside it. Rates are Amazon's 2026 US card, verified <span data-verified>2026-12-03</span>; your Seller Central fee preview decides the fee on your ASIN.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Three numbers the card leaves out</h2>
+      <p class="sub">Every figure below is on Amazon's own pages — just not on the rate card sellers copy into their spreadsheets.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="num">1</span>
+          <p class="stat">3.5%</p>
+          <h3>Fuel and logistics surcharge</h3>
+          <p>From April 17, 2026, on every US and Canada fulfillment fee (1.5% in Europe). It is charged on the fee, not the price: about $0.17 per unit on average, and it never appears on the printed card.</p>
+        </div>
+        <div class="card">
+          <span class="num">2</span>
+          <p class="stat">+$0.32</p>
+          <h3>Holiday peak, Oct 15 to Jan 14</h3>
+          <p>Peak replaces the standard fee, averaging $0.32 more per unit, and the 3.5% applies on top of the higher fee. On a 1 lb large-standard unit that is $5.06 instead of $4.60.</p>
+        </div>
+        <div class="card">
+          <span class="num">3</span>
+          <p class="stat">30 days</p>
+          <h3>To claim a short shipment</h3>
+          <p>Since September 23, 2026 a missing-from-inbound claim must be filed within 30 days of receipt — and not before day 14. That leaves about 16 days to notice, investigate and file.</p>
+        </div>
+      </div>
+      <p style="margin-top:18px"><a class="btn secondary" href="claim-deadline.html" style="flex:0 0 auto">Work out a claim deadline →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>The whole 2026 card, surcharge included</h2>
+      <p class="sub">Amazon prints the fee; the last column is what the same unit actually costs once the 3.5% is added. Standard size, non-apparel, non-dangerous goods.</p>
+      <div class="chiplist" role="group" aria-label="Rate table">
+        <button type="button" class="chip" id="tab-nonpeak" aria-pressed="true">Standard months</button>
+        <button type="button" class="chip" id="tab-peak" aria-pressed="false">Holiday peak</button>
+      </div>
+      <div class="table-wrap">
+        <table id="rate-table">
+          <caption id="rate-caption">Non-peak card, effective January 15, 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Size tier and weight</th>
+              <th scope="col" class="num">Under $10</th>
+              <th scope="col" class="num">$10 to $50</th>
+              <th scope="col" class="num">Over $50</th>
+              <th scope="col" class="num">$10–$50 with 3.5%</th>
+            </tr>
+          </thead>
+          <tbody id="rate-body"></tbody>
+        </table>
+      </div>
+      <p class="note-inline">Above 3 lb, large standard adds $0.08 for every 4 oz (or part of one) over the first 3 lb; the 3+ lb base sits above the 3 lb row, so a 3.1 lb unit jumps from $6.67 to $7.05 on the card. Small standard is billed on unit weight; everything else on the greater of unit weight and dimensional weight.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Fees are half the story. The other half is money Amazon owes you.</h2>
+      <p class="sub">Reimbursements are paid at your sourcing cost, not the sale price, and every claim type runs on a different clock. Both calculators are free and keep nothing.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Claim deadline</h3>
+          <p>Seven claim types with the real open and close dates, a D-day count and a calendar file.</p>
+          <p style="margin-top:12px"><a href="claim-deadline.html">Check a deadline →</a></p>
+        </div>
+        <div class="card">
+          <h3>Reimbursement estimator</h3>
+          <p>What Amazon pays under the sourcing-cost rule, and the gap against what the sale was worth.</p>
+          <p style="margin-top:12px"><a href="reimbursement-estimate.html">Estimate a payout →</a></p>
+        </div>
+        <div class="card">
+          <h3>DIY vs a service</h3>
+          <p>Managed recovery takes 10% to 25% of the payout. See what each one keeps, next to your own time.</p>
+          <p style="margin-top:12px"><a href="diy-vs-service.html">Compare the fees →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Tools worth paying for, and what they do not do</h2>
+      <p class="sub">Neither of these files reimbursement claims for you. That is the point: the claims are yours to file, and the calculator above shows what the fees actually take.</p>
+      <div class="tools">
+        <a class="tool-card" href="#" data-affiliate="jungleScout">
+          <div class="t">Jungle Scout</div>
+          <div class="d">Product research and sales estimates, and a supplier database. Useful before the unit cost in the calculator above is a guess.</div>
+          <div class="g">See plans →</div>
+        </a>
+        <a class="tool-card" href="#" data-affiliate="helium10">
+          <div class="t">Helium 10</div>
+          <div class="d">Keyword research and listing tools. Its managed refund service charges 15% on Platinum and 10% on Diamond of what it recovers, so compare that with filing yourself.</div>
+          <div class="g">See plans →</div>
+        </a>
+      </div>
+      <p class="affiliate" style="margin-top:14px" data-disclosure></p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Questions before you trust the number</h2>
+      <div class="faq">
+        <details>
+          <summary>Why is the fee higher than the rate card?</summary>
+          <div class="body"><p>Amazon added a 3.5% fuel and logistics-related surcharge to US and Canada fulfillment fees on April 17, 2026, and 1.5% in Europe. It is calculated on the fulfillment fee, not the sale price, and Amazon's printed card does not include it. During the holiday peak the surcharge applies to the peak fee as well, so two increases stack.</p></div>
+        </details>
+        <details>
+          <summary>Order date or ship date — which one decides peak?</summary>
+          <div class="body"><p>The ship date. Amazon charges the fee when the unit leaves the fulfillment center, so an order placed October 14 and shipped October 15 pays the peak rate. The 2026 window runs from October 15, 2026 through January 14, 2027, and the 2027 card starts January 15.</p></div>
+        </details>
+        <details>
+          <summary>How much is the surcharge over a year?</summary>
+          <div class="body"><p>It scales with the fee per unit. A 1 lb large-standard unit in the $10 to $50 band pays $4.60 plus $0.16, so 1,000 units a month is about $1,920 a year that never appears on the card. Put your volume into the calculator for your own number.</p></div>
+        </details>
+        <details>
+          <summary>Does the referral fee change with the surcharge?</summary>
+          <div class="body"><p>No. The surcharge applies to the fulfillment fee only. The referral fee is a percentage of the sale price, with a minimum of about $0.30 per unit; most categories are 15%, some are 8%.</p></div>
+        </details>
+        <details>
+          <summary>What is not included?</summary>
+          <div class="body"><p>Storage, inbound placement, low-inventory-level, returns processing, aged inventory and removal fees all sit outside the fulfillment fee. Some categories, such as apparel and dangerous goods, have their own rate cards. Use the printed fee from your Seller Central fee preview for those.</p></div>
+        </details>
+        <details>
+          <summary>Are these Amazon's official numbers?</summary>
+          <div class="body"><p>The rates come from Amazon's 2026 US rate card and its announcements about the surcharge and the peak dates, cross-checked against several independent copies of the card on <span data-verified>2026-12-03</span>. Your Seller Central fee preview is the final authority for your account, and it is the number to trust before you price a product.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <a href="index.html">Fee calculator</a>
+      <a href="claim-deadline.html">Claim deadlines</a>
+      <a href="reimbursement-estimate.html">Reimbursement</a>
+      <a href="diy-vs-service.html">DIY vs service</a>
+      <a href="tracker.html">Tracker</a>
+      <a href="missing-from-inbound-30-days.html">30-day inbound rule</a>
+      <a href="fba-fuel-surcharge-3-5.html">3.5% surcharge</a>
+      <a href="cost-basis-reimbursement.html">Cost-basis payouts</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <div>
+      <p class="legal"><strong>Verified <span data-verified>2026-12-03</span>.</strong> Sources: <a href="https://sellingpartners.aboutamazon.com/update-to-u-s-referral-and-fulfillment-by-amazon-fees-for-2026" rel="noopener" target="_blank">Amazon's 2026 fee update</a>, <a href="https://sellercentral.amazon.com/seller-forums/discussions/t/3e31fbb7-04e0-4ed4-873e-f74b1052e2ff" rel="noopener" target="_blank">the holiday peak announcement</a>, <a href="https://sellercentral.amazon.com/seller-forums/discussions/t/7cbc0233-ee5b-4359-978a-dee7cad5c6f4" rel="noopener" target="_blank">the surcharge announcement</a>, and the 2026 rate card as published by CountFees, SellerUtility and Zonguru.</p>
+      <p class="legal">ClaimWindow is an independent tool. It is not affiliated with, endorsed by, or sponsored by Amazon. Amazon, Fulfillment by Amazon and FBA are trademarks of Amazon.com, Inc. This is a calculator, not tax, legal or accounting advice, and Seller Central is the final authority on every fee and deadline.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="data/fees-2026.js"></script>
+<script src="data/claim-windows.js"></script>
+<script src="data/recovery-services.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script>
+/* Rate tables are generated from the same data the calculator uses, so a
+   number can never drift between the table and the tool. */
+(function () {
+  var C = window.CW.calc, D = window.CW.fees2026;
+  var body = document.getElementById('rate-body');
+  var caption = document.getElementById('rate-caption');
+  var nonpeakBtn = document.getElementById('tab-nonpeak');
+  var peakBtn = document.getElementById('tab-peak');
+
+  function rowsFor(card) {
+    var out = [];
+    function push(tierLabel, rows) {
+      rows.forEach(function (r) {
+        var oz = r.maxOz;
+        var weight = oz <= 16 ? (oz === 16 ? '1 lb' : (oz ? oz + ' oz or less' : '')) : (C.round2(oz / 16) + ' lb or less');
+        out.push({ tier: tierLabel, weight: weight, low: r.low, mid: r.mid, high: r.high });
+      });
+    }
+    push('Small standard', card.smallStandard);
+    push('Large standard', card.largeStandard);
+    return out;
+  }
+
+  function paint(peak) {
+    var card = peak ? D.peak : D.nonpeak;
+    var rows = rowsFor(card);
+    body.innerHTML = rows.map(function (r) {
+      return '<tr><td>' + r.tier + ' &middot; ' + r.weight + '</td>' +
+        '<td class="num">' + r.low.toFixed(2) + '</td>' +
+        '<td class="num">' + r.mid.toFixed(2) + '</td>' +
+        '<td class="num">' + r.high.toFixed(2) + '</td>' +
+        '<td class="num t-strong">' + (r.mid * 1.035).toFixed(2) + '</td></tr>';
+    }).join('');
+    caption.textContent = (peak ? 'Holiday peak card, October 15, 2026 to January 14, 2027' : 'Non-peak card, effective January 15, 2026') + ' — fees in USD before the 3.5% surcharge except the last column';
+    nonpeakBtn.setAttribute('aria-pressed', String(!peak));
+    peakBtn.setAttribute('aria-pressed', String(!!peak));
+  }
+
+  nonpeakBtn.addEventListener('click', function () { paint(false); });
+  peakBtn.addEventListener('click', function () { paint(true); });
+  paint(C.isPeak(C.todayISO()));
+})();
+</script>
+</body>
+</html>

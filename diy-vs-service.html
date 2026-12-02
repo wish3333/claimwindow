@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File FBA Claims Yourself or Pay 25%? Fee Comparison</title>
+<meta name="description" content="Managed FBA recovery takes 10% to 25% of what Amazon pays. Compare Refunzo, GETIDA, Helium 10 and TrueOps against the value of your own time.">
+<link rel="canonical" href="https://wish3333.github.io/claimwindow/diy-vs-service.html">
+<meta property="og:title" content="Filing FBA claims yourself vs paying a 25% commission">
+<meta property="og:description" content="The same recovery, priced five ways. Refunzo 15% capped, GETIDA 25%, Helium 10 15%, TrueOps 10%, or your own time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wish3333.github.io/claimwindow/diy-vs-service.html">
+<meta property="og:image" content="https://wish3333.github.io/claimwindow/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icons/icon32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon128.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="services">
+<a class="skip" href="#sv">Skip to the comparison</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="icons/icon32.png" alt="" width="26" height="26">ClaimWindow</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Fees</a>
+      <a href="claim-deadline.html">Deadlines</a>
+      <a href="reimbursement-estimate.html" class="hide-sm">Reimbursement</a>
+      <a href="diy-vs-service.html" aria-current="page">DIY vs service</a>
+      <a href="tracker.html">Tracker</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="sv">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot"></span>Commission checked <span data-verified>2026-12-03</span></p>
+      <h1>A 25% commission on money you can claim yourself.</h1>
+      <p class="lede">Most FBA claims are a form, an invoice and a follow-up. Managed recovery services charge <strong>10% to 25% of what Amazon pays you</strong> for that work. Put in the amount you expect back and see what each option actually leaves you.</p>
+
+      <div class="calc">
+        <form class="panel" id="sv-form" autocomplete="off" novalidate>
+          <h2>Your recovery</h2>
+          <div class="field">
+            <label for="sv-recovered">Amount you expect Amazon to pay</label>
+            <div class="input-unit">
+              <input id="sv-recovered" name="recovered" type="number" inputmode="decimal" min="0" step="10" value="8400">
+              <span class="unit">USD</span>
+            </div>
+            <span class="hint">Add up what the windows are worth. Not sure? Use the reimbursement estimator first.</span>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="sv-hours">Hours you would spend</label>
+              <div class="input-unit">
+                <input id="sv-hours" name="hours" type="number" inputmode="decimal" min="0" step="0.5" value="9">
+                <span class="unit">h</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sv-rate">Your time is worth</label>
+              <div class="input-unit">
+                <input id="sv-rate" name="rate" type="number" inputmode="decimal" min="0" step="5" value="45">
+                <span class="unit">$/h</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn" id="sv-sample">Try a sample</button>
+          </div>
+          <p class="err" id="sv-errors" hidden></p>
+          <p class="note-inline">Hours cover finding the cases, pulling invoices, filing and chasing replies. Most sellers underestimate the chasing.</p>
+        </form>
+
+        <aside class="panel panel-result" aria-label="Comparison">
+          <div class="result-top">
+            <span class="badge neutral" id="sv-badge">Live result</span>
+            <span class="muted">Filing it yourself</span>
+          </div>
+          <div class="result-body">
+            <div class="big">
+              <span class="big-label">You keep, after your time</span>
+              <span class="big-num pos" id="sv-big">—</span>
+              <span class="big-sub" id="sv-sub"></span>
+            </div>
+            <div class="table-wrap" style="margin-top:16px">
+              <table style="min-width:0">
+                <thead><tr><th scope="col">Option</th><th scope="col" class="num">Rate</th><th scope="col" class="num">Fee</th><th scope="col" class="num">You keep</th></tr></thead>
+                <tbody id="sv-body"></tbody>
+              </table>
+            </div>
+            <p class="impact" id="sv-note"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>What the rates actually are</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Published fees on <span data-verified>2026-12-03</span>. Commission is a share of what Amazon pays out, billed after the payout.</caption>
+          <thead>
+            <tr><th scope="col">Provider</th><th scope="col">Model</th><th scope="col">What to know</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="t-strong">Refunzo</td><td>15%, capped at $5,000 per account</td><td>Free reconciliation report and you can file every case yourself. The cap matters above about $33,000 of recovery.</td></tr>
+            <tr><td class="t-strong">GETIDA</td><td>25%, no published cap</td><td>Fully managed, up to 18 months of transactions, first $400 free for new accounts.</td></tr>
+            <tr><td class="t-strong">Helium 10 Managed Refund</td><td>15% on Platinum, 10% on Diamond</td><td>A paid plan is required ($129 or $359 a month), and Helium 10's own service page still quotes 18% and 15% for the same tiers. Confirm the rate in the account before activating.</td></tr>
+            <tr><td class="t-strong">TrueOps</td><td>10% of what is won</td><td>Free scan, card required before filing, small platform minimum in low-recovery months.</td></tr>
+            <tr><td class="t-strong">You</td><td>No commission</td><td>Seller Central files it, you keep 100%. The cost is the hours, and the follow-up when a case stalls.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>When a service is the right call</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>When the backlog is big</h3>
+          <p>Thousands of units across a year of shipments, fee errors and returns. The commission scales with the work, and so does the value of not doing it.</p>
+        </div>
+        <div class="card">
+          <h3>When you will not file</h3>
+          <p>A claim you never open recovers nothing. A 15% fee on $8,000 beats 100% of $0, and that is the real comparison for most sellers.</p>
+        </div>
+        <div class="card">
+          <h3>When it is small</h3>
+          <p>Refunzo's own pricing page says that below roughly $2,000 a year, filing yourself or a flat-fee tool costs less than any commission model, including theirs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>The part the fee does not cover</h2>
+      <div class="prose">
+        <p>A service files claims; it does not decide what Amazon pays. Under the sourcing-cost rule, a low or missing cost on file caps your payout no matter who files. Fix that first: it is free, and it lifts every claim at once.</p>
+        <p>Filing yourself also keeps the case history. When Amazon declines a claim, the reason is in the case, and the reply that gets it reopened usually comes from the person who has the invoices. <a href="cost-basis-reimbursement.html">Read how the payout is calculated →</a></p>
+      </div>
+      <div class="tools" style="margin-top:22px">
+        <a class="tool-card" href="#" data-affiliate="jungleScout">
+          <div class="t">Jungle Scout</div>
+          <div class="d">Sales estimates and sourcing, so the cost you enter in Seller Central is grounded in real numbers.</div>
+          <div class="g">See plans →</div>
+        </a>
+        <a class="tool-card" href="#" data-affiliate="helium10">
+          <div class="t">Helium 10</div>
+          <div class="d">Keyword and listing tools. The managed refund service is included with a paid plan at 15% or 10% of recoveries.</div>
+          <div class="g">See plans →</div>
+        </a>
+      </div>
+      <p class="affiliate" style="margin-top:14px" data-disclosure></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <a href="index.html">Fee calculator</a>
+      <a href="claim-deadline.html">Claim deadlines</a>
+      <a href="reimbursement-estimate.html">Reimbursement</a>
+      <a href="diy-vs-service.html">DIY vs service</a>
+      <a href="tracker.html">Tracker</a>
+      <a href="missing-from-inbound-30-days.html">30-day inbound rule</a>
+      <a href="fba-fuel-surcharge-3-5.html">3.5% surcharge</a>
+      <a href="cost-basis-reimbursement.html">Cost-basis payouts</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <div>
+      <p class="legal">Fees read from each provider's own pages on <span data-verified>2026-12-03</span>. Commission terms change; confirm them in the provider's current pricing page before you sign. ClaimWindow takes no position on whether any provider will approve a given claim — Amazon decides every claim.</p>
+      <p class="legal">ClaimWindow is not affiliated with Amazon. Amazon and FBA are trademarks of Amazon.com, Inc.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="data/fees-2026.js"></script>
+<script src="data/claim-windows.js"></script>
+<script src="data/recovery-services.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

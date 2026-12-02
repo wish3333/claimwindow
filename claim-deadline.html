@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FBA Claim Deadline Calculator 2026 — 7 Claim Windows</title>
+<meta name="description" content="Pick a claim type and a date: the first day you can file, the last day you can file, a D-day count and a calendar file. Includes the new 30-day inbound rule.">
+<link rel="canonical" href="https://wish3333.github.io/claimwindow/claim-deadline.html">
+<meta property="og:title" content="FBA claim deadlines 2026 — when the window opens and when it shuts">
+<meta property="og:description" content="Seven FBA claim types, the real open and close dates, and the one window Amazon just cut from 60 days to 30.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wish3333.github.io/claimwindow/claim-deadline.html">
+<meta property="og:image" content="https://wish3333.github.io/claimwindow/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icons/icon32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon128.png">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long do I have to claim a shipment missing from inbound?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Since September 23, 2026 the maximum window is 30 days from the date Amazon received the shipment, and you cannot file before day 14. That leaves about 16 days to detect, investigate and file. Amazon's reimbursement policy page still shows nine months for shipment-to-Amazon claims, and support has told sellers that 60 days applies, so filing inside 30 days is the date that is safe under every page." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can I not file an FBA claim on the day the unit goes missing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Some windows open late on purpose. Inbound claims wait 14 days so the fulfillment center can finish receiving, and customer return claims open on day 60 so the customer has time to send the unit back. Filing early is rejected, not queued." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I miss the window?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The claim becomes ineligible and Amazon will not pay it. A missed window is not an appealable decision, which is why the deadline, not the amount, is what this tool tracks." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data stored anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The calculation runs in your browser, and the calendar file is generated on your device. There is no account, no server and no analytics on the dates you enter." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="deadline">
+<a class="skip" href="#dl">Skip to the calculator</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="icons/icon32.png" alt="" width="26" height="26">ClaimWindow</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Fees</a>
+      <a href="claim-deadline.html" aria-current="page">Deadlines</a>
+      <a href="reimbursement-estimate.html" class="hide-sm">Reimbursement</a>
+      <a href="diy-vs-service.html" class="hide-sm">DIY vs service</a>
+      <a href="tracker.html">Tracker</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="dl">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot"></span>7 claim types · US · verified <span data-verified>2026-12-03</span></p>
+      <h1>You have 16 days to claim a short shipment. Not 60.</h1>
+      <p class="lede">Amazon cut the missing-from-inbound window to <strong>30 days from receipt on September 23, 2026</strong>, and it still will not let you file before day 14. Pick a claim type and a date: the countdown below is the one that matters.</p>
+
+      <form class="panel" id="dl-form" autocomplete="off" novalidate>
+        <h2>Your claim</h2>
+        <div class="field">
+          <label for="dl-case">What are you claiming?</label>
+          <select id="dl-case" name="case">
+            <option value="inbound" selected>Missing from inbound shipment — units never made it into inventory</option>
+            <option value="fc">Lost or damaged in a fulfillment center</option>
+            <option value="returns">Customer return never came back</option>
+            <option value="removal-lost">Removal lost in transit</option>
+            <option value="removal-damaged">Removal damaged or graded wrong</option>
+            <option value="fee-error">FBA fee charged in error</option>
+            <option value="valuation">Disagree with a reimbursement amount</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="dl-date">Start date</label>
+            <input id="dl-date" name="date" type="date">
+          </div>
+          <div class="field" id="dl-variant-field" hidden>
+            <label for="dl-variant">Fee type</label>
+            <select id="dl-variant" name="variant"></select>
+          </div>
+        </div>
+        <p class="hint" id="dl-starthint">The date Amazon received the shipment — not the day you created it or the day you noticed.</p>
+
+        <div class="form-actions">
+          <button type="button" class="btn" id="dl-sample">Try a sample shipment</button>
+          <button type="button" class="btn secondary" id="dl-ics" style="flex:0 1 auto">Add to calendar (.ics)</button>
+        </div>
+        <p class="err" id="dl-errors" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:26px">
+    <div class="wrap">
+      <div class="panel panel-result">
+        <div class="result-top">
+          <span class="badge neutral" id="dl-badge">Live result</span>
+          <span class="muted" id="dl-context">Missing from inbound shipment</span>
+        </div>
+        <div class="result-body">
+          <div class="big" aria-live="polite">
+            <div class="dday">
+              <span class="num info" id="dl-dnum">—</span>
+              <span class="unit" id="dl-dunit">days left</span>
+            </div>
+            <span class="big-sub" id="dl-headline">Pick a date to see the countdown.</span>
+          </div>
+
+          <div class="timeline">
+            <div class="bar"><div class="fill info" id="dl-bar" style="width:0%"></div></div>
+            <div class="ends">
+              <span>Opens <strong id="dl-open">—</strong></span>
+              <span id="dl-progress" class="muted"></span>
+              <span>Last day <strong id="dl-close">—</strong></span>
+            </div>
+          </div>
+
+          <div class="split">
+            <div><span class="k" id="dl-opennote-k">Earliest you can file</span><span class="v small" id="dl-opennote">—</span></div>
+            <div><span class="k">Deadline rule</span><span class="v small" id="dl-closenote">—</span></div>
+          </div>
+
+          <div class="callout" id="dl-caveat">
+            <strong>Amazon's own pages disagree on this one.</strong>
+            <span id="dl-caveat-text"></span>
+          </div>
+
+          <div id="dl-alt" hidden></div>
+
+          <h3 style="font-size:15px;margin:22px 0 8px">What to do, in order</h3>
+          <ol id="dl-steps" style="margin:0;padding-left:20px;color:var(--ink-2);font-size:14.7px"></ol>
+
+          <ul class="kv">
+            <li><span class="k">Where to file</span><span class="v" style="text-align:right;max-width:62%" id="dl-where">—</span></li>
+            <li><span class="k">What to attach</span><span class="v" style="text-align:right;max-width:62%" id="dl-evidence">—</span></li>
+            <li><span class="k">Rule source</span><span class="v" style="text-align:right;max-width:62%" id="dl-confidence">—</span></li>
+          </ul>
+
+          <h3 style="font-size:15px;margin:22px 0 8px">Sources we read</h3>
+          <ul class="sources" id="dl-sources"></ul>
+          <p class="note-inline">Dates are calendar dates. Amazon evaluates claims in its own time zone, so file a day early rather than on the last afternoon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Every claim window, side by side</h2>
+      <p class="sub">Each claim type has its own clock. Tap a claim name to load it into the calculator above.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>US FBA claim windows, read from Amazon's policy and announcements on <span data-verified>2026-12-03</span></caption>
+          <thead>
+            <tr><th scope="col">Claim</th><th scope="col">Clock starts</th><th scope="col" class="num">Opens</th><th scope="col" class="num">Closes</th></tr>
+          </thead>
+          <tbody id="dl-table-body">
+            <tr><td><button type="button" class="pickcase" data-pick-case="inbound">Missing from inbound shipment</button></td><td>Shipment receive date</td><td class="num">day 14</td><td class="num">day 30</td></tr>
+            <tr><td><button type="button" class="pickcase" data-pick-case="fc">Lost or damaged in a fulfillment center</button></td><td>Date reported lost or damaged</td><td class="num">same day</td><td class="num">day 60</td></tr>
+            <tr><td><button type="button" class="pickcase" data-pick-case="returns">Customer return never came back</button></td><td>Refund or replacement date</td><td class="num">day 60</td><td class="num">day 120</td></tr>
+            <tr><td><button type="button" class="pickcase" data-pick-case="removal-lost">Removal lost in transit</button></td><td>Removal order creation date</td><td class="num">day 15</td><td class="num">day 75</td></tr>
+            <tr><td><button type="button" class="pickcase" data-pick-case="removal-damaged">Removal damaged or graded wrong</button></td><td>Delivery to your address</td><td class="num">same day</td><td class="num">day 60</td></tr>
+            <tr><td><button type="button" class="pickcase" data-pick-case="fee-error">FBA fee charged in error (itemized)</button></td><td>Date the fee was charged</td><td class="num">same day</td><td class="num">day 90</td></tr>
+            <tr><td><button type="button" class="pickcase" data-pick-case="fee-error">FBA fee charged in error (non-itemized)</button></td><td>Date the fee was charged</td><td class="num">same day</td><td class="num">18 months</td></tr>
+            <tr><td><button type="button" class="pickcase" data-pick-case="valuation">Disagree with a reimbursement amount</button></td><td>Date Amazon issued it</td><td class="num">same day</td><td class="num">day 60</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Why other calculators still say nine months</h2>
+      <div class="prose">
+        <p>Amazon's FBA inventory reimbursement policy page lists <strong>nine months after the verified delivery date</strong> for a shipment-to-Amazon claim. That figure is still published. What changed on September 23, 2026 is the operational window: claims filed through a shipment's Contents tab now close 30 days after receipt, with a one-month transition that ended on October 23.</p>
+        <p>We have also seen a Selling Partner Support reply from November 23, 2026 telling a seller that 60 days applies and the 30-day pages will be corrected. Frontline support replies are not policy pages, and the pages still said 30 when we last read them.</p>
+        <p>So this tool counts 30 days, because that date is safe under every page we could read. If your shipment is already between day 31 and day 60, it is worth opening Seller Central before you write it off: the longer reading may still be accepted, and you lose nothing by trying. What you should not do is plan around nine months.</p>
+        <p><a href="missing-from-inbound-30-days.html">The full history of the 30-day rule, and what to do on days 14, 21 and 27 →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Keep the dates without keeping a spreadsheet</h2>
+      <p class="sub">The tracker holds your shipments in this browser, sorts them by what closes first, and exports a calendar file or a CSV. Nothing is uploaded.</p>
+      <p><a class="btn" href="tracker.html" style="flex:0 0 auto">Open the tracker →</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Questions before you rely on a date</h2>
+      <div class="faq">
+        <details>
+          <summary>How long do I have to claim a shipment missing from inbound?</summary>
+          <div class="body"><p>30 days from the date Amazon received it, and not before day 14. The practical window is about 16 days. Amazon's policy page still shows nine months and support has said 60 days, so filing inside 30 is the safe choice.</p></div>
+        </details>
+        <details>
+          <summary>Why can I not file on the day the unit goes missing?</summary>
+          <div class="body"><p>Some windows open late on purpose. Inbound claims wait 14 days so the fulfillment center can finish receiving and reconciling, and customer return claims open on day 60 so the customer has time to send the unit back. Filing early is rejected, not queued.</p></div>
+        </details>
+        <details>
+          <summary>What happens if I miss the window?</summary>
+          <div class="body"><p>The claim becomes ineligible and Amazon will not pay it. A missed window is not an appealable decision, which is why the deadline and not the amount is what this tool tracks.</p></div>
+        </details>
+        <details>
+          <summary>Is my data stored anywhere?</summary>
+          <div class="body"><p>No. The countdown runs in your browser and the calendar file is built on your device. There is no account, no server and no analytics on the dates you enter.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="affiliate" data-disclosure></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <a href="index.html">Fee calculator</a>
+      <a href="claim-deadline.html">Claim deadlines</a>
+      <a href="reimbursement-estimate.html">Reimbursement</a>
+      <a href="diy-vs-service.html">DIY vs service</a>
+      <a href="tracker.html">Tracker</a>
+      <a href="missing-from-inbound-30-days.html">30-day inbound rule</a>
+      <a href="fba-fuel-surcharge-3-5.html">3.5% surcharge</a>
+      <a href="cost-basis-reimbursement.html">Cost-basis payouts</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <div>
+      <p class="legal">Window rules read from Amazon's FBA inventory reimbursement policy, its Seller Forums announcements of July 24, 2024 and April 17, 2026, and trade reporting of the September 23, 2026 change. Amazon changes these rules without notice; Seller Central is the final authority.</p>
+      <p class="legal">ClaimWindow is not affiliated with Amazon. Amazon and FBA are trademarks of Amazon.com, Inc.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="data/fees-2026.js"></script>
+<script src="data/claim-windows.js"></script>
+<script src="data/recovery-services.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
