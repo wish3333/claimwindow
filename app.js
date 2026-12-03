@@ -5,8 +5,12 @@
 /* ------------------------------------------------------------------ *
  * Affiliate links — one place to change them.
  * Replace each url with your approved affiliate link when the program
- * accepts you, then set `isAffiliate: true` so the links are marked
- * sponsored. Nothing else on the site needs editing.
+ * accepts you, then set `isAffiliate: true` so the disclosure says a
+ * commission may be paid. Nothing else on the site needs editing.
+ *
+ * Every card is a commercial recommendation, so it is marked
+ * rel="sponsored noopener noreferrer" whether or not a program has approved
+ * the account yet; the HTML carries the same href so a crawler sees the link.
  * ------------------------------------------------------------------ */
 var AFFILIATE_LINKS = {
   jungleScout: {
@@ -79,7 +83,7 @@ var AFFILIATE_LINKS = {
       var link = AFFILIATE_LINKS[key];
       if (!link) return;
       a.href = link.url;
-      a.rel = (link.isAffiliate ? 'sponsored ' : '') + 'noopener noreferrer';
+      a.rel = 'sponsored noopener noreferrer';
       a.target = '_blank';
     });
     $$('[data-disclosure]').forEach(function (n) { n.textContent = AFFILIATE_LINKS.disclosure; });
